@@ -127,11 +127,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Linux native build tools
-        if: ${{ startsWith(matrix.runner, 'ubuntu-') }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y clang llvm
       - name: Setup Rust toolchain
         id: rustup
         shell: bash
@@ -139,18 +134,24 @@ jobs:
         env:
           TARGET: ${{ matrix.rust_target }}
         run: rustup install --profile minimal && rustup target add "$TARGET"
+      - name: Install Android build dependencies
+        if: ${{ startsWith(matrix.runner, 'ubuntu-') }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y clang llvm
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install: false
           cache_save: false
-      - name: Read NSH version from mise.toml
+      - name: Resolve NSH version
         id: nsh-version
         shell: bash
         run: |
           version=$(mise tool "github:longbridge/nsh" --json | jq -r '.requested_versions[0] // empty')
           test -n "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - uses: native-shell/setup-nsh@1c198b17b9d7af36855917cf8c1934652c70e54c # v1.0.0
+      - name: Setup NSH
+        uses: native-shell/setup-nsh@1c198b17b9d7af36855917cf8c1934652c70e54c # v1.0.0
         with:
           version: ${{ steps.nsh-version.outputs.version }}
           components: ${{ matrix.nsh_components }}
