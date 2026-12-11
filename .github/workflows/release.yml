@@ -147,7 +147,7 @@ jobs:
         id: nsh-version
         shell: bash
         run: |
-          version=$(sed -n 's/^"github:longbridge\/nsh" = "\([^"]*\)"/\1/p' mise.toml)
+          version=$(mise tool "github:longbridge/nsh" --json | jq -r '.requested_versions[0] // empty')
           test -n "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: native-shell/setup-nsh@1c198b17b9d7af36855917cf8c1934652c70e54c # v1.0.0
@@ -188,10 +188,10 @@ jobs:
           nsh package frontend/app \
             --target "$NSH_TARGET" \
             --app-version "${TAG#v}" \
-            "${extra_args[@]}" \
+            ${extra_args[@]+"${extra_args[@]}"} \
             -o out_tmp
           if [ "$EXT" = "tar.gz" ]; then
-            tar -C out_tmp -czf "dist/${app_pkg}-${PKG_LABEL}.tar.gz" .
+            COPYFILE_DISABLE=1 tar -C out_tmp -czf "dist/${app_pkg}-${PKG_LABEL}.tar.gz" .
           else
             pkg_file=$(find out_tmp -maxdepth 2 -type f -name "*.${EXT}" | head -n 1)
             test -n "$pkg_file"
