@@ -67,9 +67,7 @@ jobs:
         id: rustup
         shell: bash
         background: true
-        env:
-          TARGET: ${{ matrix.rust_target }}
-        run: rustup install --profile minimal && rustup target add "$TARGET"
+        run: rustup install --profile minimal
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install: false
@@ -161,7 +159,6 @@ jobs:
       - uses: $/.github/actions/cargo-cache
         with:
           cache: pkg-${{ matrix.rust_target }}
-          lockfiles: Cargo.lock mise.toml
       - name: Package client artifact
         shell: bash
         env:
@@ -193,31 +190,13 @@ jobs:
             --app-version "${TAG#v}" \
             "${extra_args[@]}" \
             -o out_tmp
-          case "$EXT" in
-            apk)
-              apk_file=$(find out_tmp -maxdepth 2 -type f -name '*.apk' | head -n 1)
-              test -n "$apk_file"
-              cp "$apk_file" "dist/${app_pkg}-${PKG_LABEL}.apk"
-              ;;
-            zip)
-              zip_file=$(find out_tmp -maxdepth 1 -type f -name '*.zip' | head -n 1)
-              if [ -n "$zip_file" ]; then
-                cp "$zip_file" "dist/${app_pkg}-${PKG_LABEL}.zip"
-              else
-                app_dir=$(find out_tmp -mindepth 1 -maxdepth 1 -type d | head -n 1)
-                test -n "$app_dir"
-                7z a -bd "dist/${app_pkg}-${PKG_LABEL}.zip" "./${app_dir}"
-              fi
-              ;;
-            *)
-              tar_file=$(find out_tmp -maxdepth 1 -type f -name '*.tar.gz' | head -n 1)
-              if [ -n "$tar_file" ]; then
-                cp "$tar_file" "dist/${app_pkg}-${PKG_LABEL}.tar.gz"
-              else
-                tar -C out_tmp -czf "dist/${app_pkg}-${PKG_LABEL}.tar.gz" .
-              fi
-              ;;
-          esac
+          if [ "$EXT" = "tar.gz" ]; then
+            tar -C out_tmp -czf "dist/${app_pkg}-${PKG_LABEL}.tar.gz" .
+          else
+            pkg_file=$(find out_tmp -maxdepth 2 -type f -name "*.${EXT}" | head -n 1)
+            test -n "$pkg_file"
+            cp "$pkg_file" "dist/${app_pkg}-${PKG_LABEL}.${EXT}"
+          fi
           test -n "$(find dist -maxdepth 1 -type f)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
