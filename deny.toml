@@ -4,6 +4,11 @@ all-features = true
 [output]
 feature-depth = 1
 
+[advisories]
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; pulled in transitively by nsh-core and nsh-base with no upstream replacement yet" },
+]
+
 [licenses]
 unused-allowed-license = "allow"
 allow = [

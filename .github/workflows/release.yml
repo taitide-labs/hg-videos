@@ -7,9 +7,6 @@ on:
     branches:
       - main
 
-env:
-  PKG_NAME: ${{ github.event.repository.name }}
-
 permissions: {}
 
 concurrency:
@@ -42,22 +39,24 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
 
-  test:
-    name: Test Release Target (${{ matrix.target }})
+  test-app:
+    name: Test Release App (${{ matrix.name }})
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: aarch64-apple-darwin
+          - name: macos-arm64
             runner: macos-latest
-          - target: x86_64-unknown-linux-gnu
-            runner: ubuntu-latest
-          - target: x86_64-pc-windows-msvc
+            rust_target: aarch64-apple-darwin
+          - name: windows-x86_64
             runner: windows-latest
+            rust_target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
+    env:
+      CARGO_INCREMENTAL: 0
     permissions:
       contents: read
     steps:
@@ -69,7 +68,7 @@ jobs:
         shell: bash
         background: true
         env:
-          TARGET: ${{ matrix.target }}
+          TARGET: ${{ matrix.rust_target }}
         run: rustup install --profile minimal && rustup target add "$TARGET"
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
@@ -82,93 +81,149 @@ jobs:
         wait: rustup
       - uses: $/.github/actions/cargo-cache
         with:
-          cache: test-${{ matrix.target }}
+          cache: test-${{ matrix.rust_target }}
       - name: Run cross-platform checks
         shell: bash
         env:
-          TARGET: ${{ matrix.target }}
+          TARGET: ${{ matrix.rust_target }}
         run: |
           cargo clippy -q --workspace --all-targets --locked --target "$TARGET" -- -D warnings
           mise x -- cargo nextest run --workspace --locked --target "$TARGET" --no-tests=pass --cargo-quiet --status-level=slow --final-status-level=slow --show-progress=none
 
-  build:
-    name: Build Release Binary (${{ matrix.target }})
+  build-app:
+    name: Build Release App (${{ matrix.name }})
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: aarch64-apple-darwin
+          - name: macos-arm64
             runner: macos-latest
+            rust_target: aarch64-apple-darwin
+            nsh_target: macos
+            nsh_args: "--arch arm64"
+            nsh_components: ""
             ext: tar.gz
-          - target: x86_64-unknown-linux-gnu
-            runner: ubuntu-latest
-            ext: tar.gz
-          - target: x86_64-pc-windows-msvc
+          - name: windows-x86_64
             runner: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+            nsh_target: windows
+            nsh_args: ""
+            nsh_components: ""
             ext: zip
+          - name: android-arm64
+            runner: ubuntu-latest
+            rust_target: aarch64-linux-android
+            nsh_target: android
+            nsh_args: "--abi arm64-v8a"
+            nsh_components: android
+            ext: apk
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
+    env:
+      CARGO_INCREMENTAL: 0
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install Linux native build tools
+        if: ${{ startsWith(matrix.runner, 'ubuntu-') }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y clang llvm
       - name: Setup Rust toolchain
         id: rustup
         shell: bash
         background: true
         env:
-          TARGET: ${{ matrix.target }}
+          TARGET: ${{ matrix.rust_target }}
         run: rustup install --profile minimal && rustup target add "$TARGET"
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Read NSH version from mise.toml
+        id: nsh-version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^"github:longbridge\/nsh" = "\([^"]*\)"/\1/p' mise.toml)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: native-shell/setup-nsh@1c198b17b9d7af36855917cf8c1934652c70e54c # v1.0.0
         with:
-          install: false
-          cache_save: false
+          version: ${{ steps.nsh-version.outputs.version }}
+          components: ${{ matrix.nsh_components }}
       - name: Wait for Rust toolchain
         wait: rustup
       - uses: $/.github/actions/cargo-cache
         with:
-          cache: build-${{ matrix.target }}
-      - name: Build binary
+          cache: pkg-${{ matrix.rust_target }}
+          lockfiles: Cargo.lock mise.toml
+      - name: Package client artifact
         shell: bash
         env:
-          TARGET: ${{ matrix.target }}
-        run: cargo build -p "$PKG_NAME" --release --locked --target "$TARGET"
-      - name: Package artifact
-        shell: bash
-        env:
-          TARGET: ${{ matrix.target }}
+          PKG_LABEL: ${{ matrix.name }}
+          NSH_TARGET: ${{ matrix.nsh_target }}
+          NSH_ARGS: ${{ matrix.nsh_args }}
           EXT: ${{ matrix.ext }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          NSH_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          {
-            IFS= read -r pkg_name
-            IFS= read -r bin_name
-          } < <(
-            cargo metadata --no-deps --format-version 1 | jq -r --arg name "$PKG_NAME" '
-              (.packages[] | select(.name == $name)) as $p |
-              $p.name,
-              ((first($p.targets[] | select(.kind | index("bin")) | .name)) // $p.name)
-            '
-          )
-          test -n "$pkg_name" && test -n "$bin_name"
-          mkdir -p dist
-          if [ "$EXT" = "zip" ]; then
-            7z a "dist/${pkg_name}-${TARGET}.zip" "./target/${TARGET}/release/${bin_name}.exe"
-          else
-            tar -C "target/${TARGET}/release" -czf "dist/${pkg_name}-${TARGET}.tar.gz" "$bin_name"
+          app_pkg=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.manifest_path | gsub("\\\\"; "/") | endswith("/frontend/app/Cargo.toml")) | .name' \
+            | tr -d '\r')
+          test -n "$app_pkg"
+          rm -rf out_tmp dist
+          mkdir -p out_tmp dist
+          read -ra extra_args <<< "$NSH_ARGS"
+          if [ "$NSH_TARGET" = "android" ] && [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            keystore_path="${RUNNER_TEMP}/release.jks"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$keystore_path"
+            trap 'rm -f "$keystore_path"' EXIT
+            extra_args+=(--keystore "$keystore_path" --key-alias "$ANDROID_KEY_ALIAS")
           fi
+          nsh package frontend/app \
+            --target "$NSH_TARGET" \
+            --app-version "${TAG#v}" \
+            "${extra_args[@]}" \
+            -o out_tmp
+          case "$EXT" in
+            apk)
+              apk_file=$(find out_tmp -maxdepth 2 -type f -name '*.apk' | head -n 1)
+              test -n "$apk_file"
+              cp "$apk_file" "dist/${app_pkg}-${PKG_LABEL}.apk"
+              ;;
+            zip)
+              zip_file=$(find out_tmp -maxdepth 1 -type f -name '*.zip' | head -n 1)
+              if [ -n "$zip_file" ]; then
+                cp "$zip_file" "dist/${app_pkg}-${PKG_LABEL}.zip"
+              else
+                app_dir=$(find out_tmp -mindepth 1 -maxdepth 1 -type d | head -n 1)
+                test -n "$app_dir"
+                7z a -bd "dist/${app_pkg}-${PKG_LABEL}.zip" "./${app_dir}"
+              fi
+              ;;
+            *)
+              tar_file=$(find out_tmp -maxdepth 1 -type f -name '*.tar.gz' | head -n 1)
+              if [ -n "$tar_file" ]; then
+                cp "$tar_file" "dist/${app_pkg}-${PKG_LABEL}.tar.gz"
+              else
+                tar -C out_tmp -czf "dist/${app_pkg}-${PKG_LABEL}.tar.gz" .
+              fi
+              ;;
+          esac
+          test -n "$(find dist -maxdepth 1 -type f)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dist-${{ matrix.target }}
+          name: dist-app-${{ matrix.name }}
           path: dist/*
+          if-no-files-found: error
 
   upload-assets:
     name: Upload & Attest Release Assets
-    needs: [release-please, test, build]
+    needs: [release-please, test-app, build-app]
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -184,18 +239,14 @@ jobs:
           merge-multiple: true
       - name: Generate checksums
         run: |
-          set -euo pipefail
-          shopt -s nullglob
           cd artifacts
-          files=(./*.tar.gz ./*.zip)
-          test "${#files[@]}" -gt 0
-          sha256sum -- "${files[@]#./}" > SHA256SUMS.txt
+          sha256sum -- * > SHA256SUMS.txt
       - name: Attest build provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
-            artifacts/*.tar.gz
-            artifacts/*.zip
+            artifacts/*
+            !artifacts/SHA256SUMS.txt
       - name: Upload release assets and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

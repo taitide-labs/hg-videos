@@ -16,6 +16,7 @@ ast-grep = "0.51.3"
 cargo-deny = "0.22.3"
 "github:huacnlee/autocorrect" = "2.16.3"
 "github:huacnlee/cargo" = "0.103.0-2"
+"github:longbridge/nsh" = "0.9.0"
 "github:1jehuang/mermaid-rs-renderer" = "0.3.1"
 "github:nextest-rs/nextest" = { version = "0.9.152", version_prefix = "cargo-nextest-" }
 
@@ -34,6 +35,10 @@ run = "cargo nextest run --workspace --locked --no-tests=pass --cargo-quiet --st
 [tasks.audit]
 description = "Audit dependencies for vulnerabilities and license compliance"
 run = "cargo deny --locked -L error check --hide-inclusion-graph"
+
+[tasks.app]
+description = "Run NSH client app"
+run = "nsh run frontend/app"
 
 [tasks.hooks]
 description = "Install quiet hk git hooks without progress bar spam"
