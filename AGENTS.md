@@ -1,1 +1,1 @@
-- 开发与提交前必须阅读并遵循 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [development_rules.md](docs/development_rules.md)。
+- mise 是统一命令网关，所以命令必须通过它调度，新增的命令必须静音执行。你可以查看 `mise.toml` 而内部所涉及的其他配置文件，仅在需要变更时阅读，避免浪费上下文。
