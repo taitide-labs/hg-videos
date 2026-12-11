@@ -75,7 +75,7 @@ jobs:
           install_args: --locked
           cache_save: false
       - name: Run docs checks
-        run: hk check --all -q -n -p docs
+        run: hk check --all -q -n -p docs --github-annotations
 
   checks:
     name: Checks
@@ -107,7 +107,7 @@ jobs:
           cache: ci-checks
           save: "false"
       - name: Run code checks
-        run: hk check --all -q -n -p code
+        run: hk check --all -q -n -p code --github-annotations
 
   security:
     name: Security
@@ -128,7 +128,7 @@ jobs:
           cache_save: false
       - name: Audit workflows
         if: ${{ needs.plan.outputs.workflows == 'true' }}
-        run: hk check --all -q -n -p security
+        run: hk check --all -q -n -p security --github-annotations
       - name: Scan PR commits for leaked secrets
         if: ${{ github.event_name == 'pull_request' }}
         run: |
