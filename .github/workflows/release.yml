@@ -174,7 +174,7 @@ jobs:
         run: |
           set -euo pipefail
           app_pkg=$(cargo metadata --no-deps --format-version 1 \
-            | jq -r '.packages[] | select(.manifest_path | gsub("\\\\"; "/") | endswith("/frontend/app/Cargo.toml")) | .name' \
+            | jq -r '.packages[] | select(.manifest_path | gsub("\\\\"; "/") | endswith("/client/app/Cargo.toml")) | .name' \
             | tr -d '\r')
           test -n "$app_pkg"
           rm -rf out_tmp dist
@@ -186,7 +186,7 @@ jobs:
             trap 'rm -f "$keystore_path"' EXIT
             extra_args+=(--keystore "$keystore_path" --key-alias "$ANDROID_KEY_ALIAS")
           fi
-          nsh package frontend/app \
+          nsh package client/app \
             --target "$NSH_TARGET" \
             --app-version "${TAG#v}" \
             ${extra_args[@]+"${extra_args[@]}"} \
