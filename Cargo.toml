@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
-  "crates/*",
+  "frontend/app",
 ]
 
 [workspace.package]
@@ -9,6 +9,14 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/taitide-labs/hg-videos"
+
+[workspace.dependencies]
+nsh-base = { version = "0.9.0", default-features = false }
+nsh-core = { version = "0.9.0", default-features = false }
+nsh-engine = { version = "0.9.0", default-features = false }
+nsh-platform-macos = { version = "0.9.0", default-features = false, features = ["svg"] }
+nsh-platform-windows = { version = "0.9.0", default-features = false, features = ["svg", "net"] }
+nsh-testing = { version = "0.9.0", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
