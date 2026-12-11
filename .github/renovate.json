@@ -40,6 +40,10 @@
       "groupName": "hk"
     },
     {
+      "matchPackageNames": ["github:longbridge/nsh", "longbridge/nsh", "/^nsh-/"],
+      "groupName": "nsh"
+    },
+    {
       "matchUpdateTypes": ["patch", "pin", "digest"],
       "automerge": true
     },
