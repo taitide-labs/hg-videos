@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   plan:
-    name: Path Filter
+    name: Plan Checks
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

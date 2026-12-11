@@ -50,9 +50,9 @@ jobs:
         with:
           install: false
           cache_save: false
-      - name: Install cargo-deny
+      - name: Install audit tool
         run: mise install --locked cargo-deny
-      - name: Run cargo-deny
+      - name: Audit dependencies
         env:
           RUSTUP_TOOLCHAIN: stable
         run: mise run audit
