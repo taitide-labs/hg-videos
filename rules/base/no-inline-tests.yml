@@ -3,7 +3,7 @@ language: rust
 severity: error
 files:
   - "crates/**/*.rs"
-  - "frontend/**/*.rs"
+  - "client/**/*.rs"
   - "backend/**/*.rs"
   - "e2e/**/*.rs"
 ignores:

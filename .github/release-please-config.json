@@ -18,7 +18,7 @@
         },
         {
           "type": "json",
-          "path": "frontend/app/nsh.json",
+          "path": "client/app/nsh.json",
           "jsonpath": "$.version"
         },
         {

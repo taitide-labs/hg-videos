@@ -1,0 +1,6 @@
+interface:
+  display_name: Init Project Env
+  short_description: 初始化本地工具链、Git Hooks 与 GitHub 仓库治理配置。
+
+policy:
+  allow_implicit_invocation: false

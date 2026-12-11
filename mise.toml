@@ -38,7 +38,7 @@ run = "cargo deny --locked -L error check --hide-inclusion-graph"
 
 [tasks.app]
 description = "Run NSH client app"
-run = "nsh run frontend/app"
+run = "nsh run client/app"
 
 [tasks.hooks]
 description = "Install quiet hk git hooks"
