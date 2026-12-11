@@ -1,0 +1,45 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+task.quiet = true
+
+[tools]
+hk = "2.16.0"
+rumdl = "v0.4.1"
+lychee = "0.24.2"
+typos = "1.53.0"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+jactionlint = "2.7.1"
+shellcheck = "0.12.0"
+ast-grep = "0.51.3"
+cargo-deny = "0.22.3"
+"github:huacnlee/autocorrect" = "2.16.3"
+"github:huacnlee/cargo" = "0.103.0-2"
+"github:1jehuang/mermaid-rs-renderer" = "0.3.1"
+"github:nextest-rs/nextest" = { version = "0.9.152", version_prefix = "cargo-nextest-" }
+
+[tasks.fmt]
+description = "Auto-fix documentation formatting, typography, and code formatting"
+run = "hk fix --all -q -n -p docs -p code -p fmt"
+
+[tasks.check]
+description = "Run all documentation, security, ast-grep, clippy, and test checks"
+run = "hk check --all -q -n"
+
+[tasks.test]
+description = "Run tests via nextest (supports -p <crate>, <filter>, or -E <expr>)"
+run = "cargo nextest run --workspace --locked --no-tests=pass --cargo-quiet --status-level=slow --final-status-level=slow --show-progress=none"
+
+[tasks.audit]
+description = "Audit dependencies for vulnerabilities and license compliance"
+run = "cargo deny --locked -L error check --hide-inclusion-graph"
+
+[tasks.hooks]
+description = "Install quiet hk git hooks without progress bar spam"
+run = [
+  "hk install --mise",
+  "git config hook.hk-pre-commit.command 'test \"${HK:-1}\" = \"0\" || mise x -- hk run pre-commit --from-hook -q -n'",
+  "git config hook.hk-commit-msg.command 'test \"${HK:-1}\" = \"0\" || mise x -- hk run commit-msg --from-hook -q -n'",
+  "git config hook.hk-pre-push.command 'test \"${HK:-1}\" = \"0\" || mise x -- hk run pre-push --from-hook -q -n'",
+]
