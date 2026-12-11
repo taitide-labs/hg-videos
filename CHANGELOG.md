@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.0](https://github.com/taitide-labs/hg-videos/compare/v0.1.0...v0.2.0) (2026-12-11)
+## 0.2.0 (2026-12-11)
 
 
 ### Features
@@ -11,5 +11,3 @@
 ### Bug Fixes
 
 * **release:** 补全发布环境并恢复应用模板 ([#7](https://github.com/taitide-labs/hg-videos/issues/7)) ([265424c](https://github.com/taitide-labs/hg-videos/commit/265424c27508f3909f5bf2005034ae8e2686d6cf))
-
-## Changelog
