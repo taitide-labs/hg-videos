@@ -13,7 +13,6 @@ on:
       - 'mise.lock'
       - 'clippy.toml'
       - 'rust-toolchain.toml'
-      - '.cargo/config.toml'
       - '.github/actions/cargo-cache/**'
       - '.github/workflows/ci.yml'
       - '.github/workflows/cache-warmup.yml'
