@@ -34,7 +34,7 @@ pub fn empty_state(
 }
 
 /// 构造基于 RFC 9457 `ProblemDetails` 的错误反馈面板。
-pub fn error_state(problem: &ProblemDetails, on_retry: impl Fn() + 'static) -> impl IntoElement {
+pub fn error_state(problem: &ProblemDetails, on_retry: impl Fn() + 'static) -> View {
     let status_tag = format!("HTTP {}", problem.status);
     let title = problem.title.clone();
     let detail = problem.detail.clone();

@@ -9,6 +9,7 @@ members = [
   "gateway/transports",
   "client/shared",
   "client/entities",
+  "client/features",
   "client/app",
 ]
 
