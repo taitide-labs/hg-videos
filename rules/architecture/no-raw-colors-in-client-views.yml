@@ -1,0 +1,14 @@
+id: no-raw-colors-in-client-views
+language: rust
+severity: error
+files:
+  - "client/pages/**/*.rs"
+  - "client/features/**/*.rs"
+  - "client/entities/**/*.rs"
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**/*.rs"
+message: "业务页面与特性组件严禁硬编码原始颜色值，请统一消费 client_shared 中的语义化 Theme Tokens"
+rule:
+  kind: call_expression
+  regex: "\\b(rgb|rgba|hsl|hsla|hex|Hsla::new|Rgba::new)\\s*\\("
