@@ -7,6 +7,12 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+client-entities.workspace = true
+client-pages.workspace = true
+client-shared.workspace = true
+contracts-catalog.workspace = true
+gateway-fakes.workspace = true
+gateway-transports = { workspace = true, features = ["dev-fakes"] }
 nsh-base.workspace = true
 nsh-core.workspace = true
 

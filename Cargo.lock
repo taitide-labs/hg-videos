@@ -307,6 +307,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "client-pages"
+version = "0.2.0"
+dependencies = [
+ "client-entities",
+ "client-features",
+ "client-shared",
+ "contracts-catalog",
+ "contracts-core",
+ "contracts-playback",
+ "gateway-fakes",
+ "nsh-base",
+ "nsh-core",
+ "nsh-engine",
+ "nsh-testing",
+]
+
+[[package]]
 name = "client-shared"
 version = "0.2.0"
 dependencies = [
@@ -1434,6 +1451,12 @@ dependencies = [
 name = "nsh-app-hg-videos"
 version = "0.2.0"
 dependencies = [
+ "client-entities",
+ "client-pages",
+ "client-shared",
+ "contracts-catalog",
+ "gateway-fakes",
+ "gateway-transports",
  "nsh-base",
  "nsh-core",
  "nsh-engine",

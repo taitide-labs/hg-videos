@@ -3,10 +3,10 @@
 // (`nsh.json` "root").
 import { expect, open, test } from "nsh/test";
 
-test("counts taps", async () => {
+test("renders HG Videos discover shell and switches tabs", async () => {
   const app = await open(".");
-  expect(app.texts()).toContain("Count: 0");
-  await app.press("Tap");
-  await app.press("Tap");
-  expect(app.texts()).toContain("Count: 2");
+  await app.waitFor("发现");
+  await app.press("榜单");
+  await app.waitFor("热播榜");
+  expect(app.texts()).toContain("推荐榜");
 });

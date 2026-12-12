@@ -13,7 +13,7 @@ fn main() -> impl std::process::Termination {
             title: "HG Videos".to_owned(),
             #[cfg(target_os = "windows")]
             app_id: "com.taitidelabs.hgvideos".to_owned(),
-            size: (480, 640),
+            size: (1280, 800),
             ..Default::default()
         },
     )

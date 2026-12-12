@@ -1,0 +1,25 @@
+[package]
+name = "client-pages"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+client-entities.workspace = true
+client-features.workspace = true
+client-shared.workspace = true
+contracts-catalog.workspace = true
+contracts-core.workspace = true
+contracts-playback.workspace = true
+nsh-base.workspace = true
+nsh-core.workspace = true
+
+[dev-dependencies]
+gateway-fakes.workspace = true
+nsh-engine.workspace = true
+nsh-testing.workspace = true
+
+[lints]
+workspace = true
