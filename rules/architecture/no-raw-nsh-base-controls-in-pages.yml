@@ -1,0 +1,12 @@
+id: no-raw-nsh-base-controls-in-pages
+language: rust
+severity: error
+files:
+  - "client/pages/**/*.rs"
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**/*.rs"
+message: "页面层严禁直接使用未样式化的 nsh_base 交互原语，请优先复用或扩展 client_shared 中的样式化基础控件"
+rule:
+  kind: use_declaration
+  regex: "nsh_base::.*\\b(button|input|select|switch|checkbox|tabs|dialog|sheet|popover|menu)\\b"
