@@ -306,6 +306,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 
 [[package]]
+name = "contracts-catalog"
+version = "0.2.0"
+dependencies = [
+ "contracts-core",
+]
+
+[[package]]
+name = "contracts-core"
+version = "0.2.0"
+
+[[package]]
+name = "contracts-playback"
+version = "0.2.0"
+dependencies = [
+ "contracts-catalog",
+ "contracts-core",
+]
+
+[[package]]
 name = "core-foundation"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -672,6 +691,33 @@ dependencies = [
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "gateway-fakes"
+version = "0.2.0"
+dependencies = [
+ "contracts-catalog",
+ "contracts-core",
+ "contracts-playback",
+ "gateway-port",
+ "parking_lot",
+]
+
+[[package]]
+name = "gateway-port"
+version = "0.2.0"
+dependencies = [
+ "contracts-core",
+]
+
+[[package]]
+name = "gateway-transports"
+version = "0.2.0"
+dependencies = [
+ "contracts-core",
+ "gateway-fakes",
+ "gateway-port",
 ]
 
 [[package]]
