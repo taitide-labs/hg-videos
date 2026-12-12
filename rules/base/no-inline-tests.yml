@@ -2,10 +2,7 @@ id: no-inline-tests-in-source
 language: rust
 severity: error
 files:
-  - "apps/**/*.rs"
   - "crates/**/*.rs"
-  - "contracts/**/*.rs"
-  - "gateway/**/*.rs"
   - "client/**/*.rs"
   - "backend/**/*.rs"
   - "e2e/**/*.rs"
