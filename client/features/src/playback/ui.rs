@@ -203,25 +203,22 @@ fn player_header(
     machine: Signal<PlaybackMachine>,
 ) -> impl IntoElement {
     view()
-        .flex_row()
-        .flex_wrap()
-        .items_center()
-        .justify_between()
+        .w_full()
         .gap_2()
+        .child(
+            text(title)
+                .text_sm()
+                .font_weight(FontWeight::SEMIBOLD)
+                .number_of_lines(1)
+                .text_color(move || theme().card_foreground),
+        )
         .child(
             view()
                 .flex_row()
+                .flex_wrap()
                 .items_center()
+                .justify_between()
                 .gap_2()
-                .min_w(px(0.0))
-                .flex_1()
-                .child(
-                    text(title)
-                        .text_sm()
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .number_of_lines(1)
-                        .text_color(move || theme().card_foreground),
-                )
                 .child(
                     text(move || {
                         machine.with(|m| {
@@ -231,25 +228,26 @@ fn player_header(
                     .text_xs()
                     .tabular_nums()
                     .text_color(move || theme().muted_foreground),
+                )
+                .child(
+                    view()
+                        .flex_row()
+                        .flex_wrap()
+                        .items_center()
+                        .gap_1p5()
+                        .child(pill_badge(
+                            move || SharedString::from(machine.with(PlaybackMachine::codec_label)),
+                            BadgeTone::Primary,
+                        ))
+                        .child(pill_badge(
+                            move || SharedString::from(machine.with(|m| m.state.label())),
+                            BadgeTone::Accent,
+                        ))
+                        .child(when(
+                            move || machine.with(|m| m.fullscreen),
+                            || pill_badge("全屏", BadgeTone::Muted),
+                        )),
                 ),
-        )
-        .child(
-            view()
-                .flex_row()
-                .items_center()
-                .gap_1()
-                .child(pill_badge(
-                    move || SharedString::from(machine.with(PlaybackMachine::codec_label)),
-                    BadgeTone::Primary,
-                ))
-                .child(pill_badge(
-                    move || SharedString::from(machine.with(|m| m.state.label())),
-                    BadgeTone::Accent,
-                ))
-                .child(when(
-                    move || machine.with(|m| m.fullscreen),
-                    || pill_badge("全屏", BadgeTone::Muted),
-                )),
         )
 }
 
@@ -345,13 +343,14 @@ fn player_progress_row(machine: Signal<PlaybackMachine>) -> impl IntoElement {
 
     view()
         .w_full()
-        .gap_2()
+        .gap_1p5()
         .child(progress_bar(percent, "播放进度"))
         .child(
             view()
                 .flex_row()
                 .items_center()
                 .justify_between()
+                .gap_2()
                 .child(
                     text(time_text)
                         .text_xs()
@@ -359,16 +358,22 @@ fn player_progress_row(machine: Signal<PlaybackMachine>) -> impl IntoElement {
                         .text_color(move || theme().foreground),
                 )
                 .child(
-                    text(move || {
-                        if is_desktop_layout() {
-                            "快捷键: 空格 播放/暂停 · ←/→ 快退快进 · F 全屏 · M 静音"
-                        } else {
-                            "手势: 横滑调进度 · 左滑调亮度 · 右滑调音量 · 长按 2x"
-                        }
-                    })
-                    .text_xs()
-                    .text_color(move || theme().muted_foreground),
+                    text(move || SharedString::from(machine.with(|m| m.speed.label())))
+                        .text_xs()
+                        .tabular_nums()
+                        .text_color(move || theme().muted_foreground),
                 ),
+        )
+        .child(
+            text(move || {
+                if is_desktop_layout() {
+                    "快捷键: 空格 播放/暂停 · ←/→ 快退快进 · F 全屏 · M 静音"
+                } else {
+                    "手势: 横滑调进度 · 左滑调亮度 · 右滑调音量 · 长按 2x"
+                }
+            })
+            .text_xs()
+            .text_color(move || theme().muted_foreground),
         )
 }
 

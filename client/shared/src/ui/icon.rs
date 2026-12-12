@@ -105,10 +105,11 @@ pub fn icon(kind: IconKind, size_px: f32) -> impl IntoElement {
 pub fn icon_tinted(
     kind: IconKind,
     size_px: f32,
-    tint: impl IntoReactive<AdaptiveColor>,
+    tint: impl Fn() -> AdaptiveColor + Copy + 'static,
 ) -> impl IntoElement {
     svg(ImageSrc::svg_markup(kind.svg_markup()))
         .size(px(size_px))
+        .text_color(tint)
         .tint_color(tint)
         .accessible(false)
 }
