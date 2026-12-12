@@ -15,22 +15,13 @@ pub enum VideoCategory {
     ShortDrama,
     /// 漫剧（`ai-manju`）。
     ComicDrama,
-    /// AI 换脸（`ai-huanlian`）。
-    AiFaceSwap,
-    /// AI 魔改（`ai-mogai`）。
-    AiRemix,
 }
 
 impl VideoCategory {
     /// 返回所有一级分类枚举。
     #[must_use]
-    pub const fn all() -> [Self; 4] {
-        [
-            Self::ShortDrama,
-            Self::ComicDrama,
-            Self::AiFaceSwap,
-            Self::AiRemix,
-        ]
+    pub const fn all() -> [Self; 2] {
+        [Self::ShortDrama, Self::ComicDrama]
     }
 
     /// 返回上游路径标识。
@@ -39,8 +30,6 @@ impl VideoCategory {
         match self {
             Self::ShortDrama => "ai-duanju",
             Self::ComicDrama => "ai-manju",
-            Self::AiFaceSwap => "ai-huanlian",
-            Self::AiRemix => "ai-mogai",
         }
     }
 
@@ -50,8 +39,6 @@ impl VideoCategory {
         match self {
             Self::ShortDrama => "短剧",
             Self::ComicDrama => "漫剧",
-            Self::AiFaceSwap => "AI 换脸",
-            Self::AiRemix => "AI 魔改",
         }
     }
 }
