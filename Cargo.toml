@@ -8,6 +8,7 @@ members = [
   "gateway/fakes",
   "gateway/transports",
   "client/shared",
+  "client/entities",
   "client/app",
 ]
 
@@ -23,6 +24,7 @@ contracts-catalog = { path = "contracts/catalog" }
 contracts-playback = { path = "contracts/playback" }
 gateway-port = { path = "gateway/port" }
 gateway-fakes = { path = "gateway/fakes" }
+client-shared = { path = "client/shared" }
 parking_lot = "0.12.5"
 nsh-base = { version = "0.9.0", default-features = false }
 nsh-core = { version = "0.9.0", default-features = false }

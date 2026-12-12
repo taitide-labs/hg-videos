@@ -275,6 +275,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "client-entities"
+version = "0.2.0"
+dependencies = [
+ "client-shared",
+ "contracts-catalog",
+ "contracts-core",
+ "contracts-playback",
+ "gateway-fakes",
+ "gateway-port",
+ "nsh-base",
+ "nsh-core",
+ "nsh-engine",
+ "nsh-testing",
+]
+
+[[package]]
 name = "client-shared"
 version = "0.2.0"
 dependencies = [
