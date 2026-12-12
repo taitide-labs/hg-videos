@@ -21,7 +21,7 @@ HG Videos 是面向长短视频混合内容（短剧、漫剧、AI 换脸、AI �
 | `secondary` / `muted` / `muted_foreground` | 骨架占位、辅助元信息、次级标签与禁用文本 |
 | `primary` / `primary_foreground` | 主操作按钮、播放进度条前景、当前选中态 |
 | `accent` / `accent_foreground` | 悬停底色、列表选中行与快捷筛选高亮 |
-| `destructive` / `destructive_foreground` | 网络异常提示、不可恢复错误反馈 |
+| `destructive` / `primary_foreground` | 网络异常提示、不可恢复错误反馈 |
 | `border` / `input` / `ring` | 细分割线、输入框描边与键盘焦点环 |
 
 间距遵循 `4px` 基础网格（`4 / 8 / 12 / 16 / 24 / 32`）；卡片圆角统一使用主题 `radius`，角标与胶囊标签使用半圆角。

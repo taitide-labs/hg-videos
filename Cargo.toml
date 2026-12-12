@@ -7,6 +7,7 @@ members = [
   "gateway/port",
   "gateway/fakes",
   "gateway/transports",
+  "client/shared",
   "client/app",
 ]
 

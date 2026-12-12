@@ -275,6 +275,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "client-shared"
+version = "0.2.0"
+dependencies = [
+ "contracts-core",
+ "nsh-base",
+ "nsh-core",
+ "nsh-engine",
+ "nsh-testing",
+]
+
+[[package]]
 name = "codespan-reporting"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
