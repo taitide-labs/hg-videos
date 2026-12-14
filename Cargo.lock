@@ -1360,6 +1360,7 @@ version = "0.2.0"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
+ "getrandom 0.4.4",
  "hex",
  "hg-backend-core",
  "hg-catalog-domain",
