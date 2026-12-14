@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-12-11T17:10:14.485Z",
+  "cover": {
+    "videoId": 18926,
+    "cipherFile": "cover.webp.enc",
+    "cipherBytes": 180432,
+    "expectedMime": "image/webp",
+    "expectedPlainSha256": "a081860ee2295dfbfbf97e9c4ad359728290d1d100118e98a4c600147628079b"
+  },
+  "tsSegmentHead": {
+    "file": "ts-segment-head.enc",
+    "keyBase64": "GJZctaK4rNCLsOHqR9p9vw==",
+    "ivHex": "a5758f2c2af0f912d14f11f764bca06e",
+    "expectedPlainSha256": "fec93cc81ee491ecd585c5424d630c2130e35fdf2ed77f502c53225a4f31df42"
+  }
+}

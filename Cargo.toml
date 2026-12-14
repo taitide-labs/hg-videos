@@ -1,6 +1,24 @@
 [workspace]
 resolver = "3"
 members = [
+  "contracts/core",
+  "contracts/catalog",
+  "contracts/media",
+  "contracts/library",
+  "gateway/port",
+  "gateway/fakes",
+  "gateway/transports",
+  "backend/platform/core",
+  "backend/contexts/catalog/domain",
+  "backend/contexts/catalog/adapters",
+  "backend/contexts/media/domain",
+  "backend/contexts/media/adapters",
+  "backend/contexts/library/domain",
+  "backend/contexts/library/adapters",
+  "client/shared",
+  "client/entities",
+  "client/features",
+  "client/pages",
   "client/app",
 ]
 
@@ -11,8 +29,27 @@ license = "MIT"
 repository = "https://github.com/taitide-labs/hg-videos"
 
 [workspace.dependencies]
+hg-contracts-core = { path = "contracts/core" }
+hg-contracts-catalog = { path = "contracts/catalog" }
+hg-contracts-media = { path = "contracts/media" }
+hg-contracts-library = { path = "contracts/library" }
+hg-gateway-port = { path = "gateway/port" }
+hg-gateway-fakes = { path = "gateway/fakes" }
+hg-gateway-transports = { path = "gateway/transports" }
+hg-backend-core = { path = "backend/platform/core" }
+hg-catalog-domain = { path = "backend/contexts/catalog/domain" }
+hg-catalog-adapters = { path = "backend/contexts/catalog/adapters" }
+hg-media-domain = { path = "backend/contexts/media/domain" }
+hg-media-adapters = { path = "backend/contexts/media/adapters" }
+hg-library-domain = { path = "backend/contexts/library/domain" }
+hg-library-adapters = { path = "backend/contexts/library/adapters" }
+hg-client-shared = { path = "client/shared" }
+hg-client-entities = { path = "client/entities" }
+hg-client-features = { path = "client/features" }
+hg-client-pages = { path = "client/pages" }
+
 nsh-base = { version = "0.9.0", default-features = false }
-nsh-core = { version = "0.9.0", default-features = false }
+nsh-core = { version = "0.9.0", default-features = false, features = ["svg", "updater"] }
 nsh-engine = { version = "0.9.0", default-features = false }
 nsh-platform-macos = { version = "0.9.0", default-features = false, features = ["svg"] }
 nsh-platform-windows = { version = "0.9.0", default-features = false, features = ["svg", "net"] }

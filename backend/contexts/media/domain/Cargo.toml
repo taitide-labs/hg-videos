@@ -1,0 +1,25 @@
+[package]
+name = "hg-media-domain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+aes = "0.9.4"
+base64 = "0.23.1"
+cbc = "0.2.1"
+hex = "0.4.3"
+hg-contracts-core.workspace = true
+hg-contracts-media.workspace = true
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+url = "2.5.9"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+insta = "1.49.0"
+proptest = "1.12.0"

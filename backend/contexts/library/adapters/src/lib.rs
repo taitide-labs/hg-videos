@@ -1,0 +1,1 @@
+//! Library local persistence adapter.

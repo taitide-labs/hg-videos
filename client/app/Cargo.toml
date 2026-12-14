@@ -7,6 +7,12 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+hg-client-pages.workspace = true
+hg-client-shared.workspace = true
+hg-contracts-core.workspace = true
+hg-contracts-library.workspace = true
+hg-gateway-port.workspace = true
+hg-gateway-transports.workspace = true
 nsh-base.workspace = true
 nsh-core.workspace = true
 

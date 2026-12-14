@@ -1,0 +1,19 @@
+[package]
+name = "hg-client-entities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+hg-client-shared.workspace = true
+hg-contracts-catalog.workspace = true
+hg-contracts-core.workspace = true
+hg-contracts-library.workspace = true
+hg-contracts-media.workspace = true
+hg-gateway-port.workspace = true
+nsh-core.workspace = true
+
+[lints]
+workspace = true
