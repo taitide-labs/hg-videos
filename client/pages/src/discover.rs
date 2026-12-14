@@ -78,7 +78,7 @@ fn attach_discover_fetch_effect(state: &AppState, feed: &DiscoverFeedState, list
         let _lib_ver = fx_state.library.version.get();
         let _retry = fx_feed.retry_tick.get();
 
-        let next_gen = fx_feed.request_gen.get().saturating_add(1);
+        let next_gen = fx_feed.request_gen.get_untracked().saturating_add(1);
         fx_feed.request_gen.set(next_gen);
         fx_feed.loading.set(true);
         fx_feed.loading_more.set(false);

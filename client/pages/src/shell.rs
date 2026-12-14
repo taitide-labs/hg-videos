@@ -42,7 +42,7 @@ pub fn hg_videos_shell(gateway: GatewayHandle) -> impl IntoElement {
             .snapshot
             .with(|snap| snap.preferences.clone());
         apply_appearance(theme_mode_to_code(prefs.theme));
-        if !hydrated.get() {
+        if !hydrated.get_untracked() {
             hydrated.set(true);
             hydrate_state.hydrate_from_preferences(&prefs);
         }

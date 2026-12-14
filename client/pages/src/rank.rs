@@ -64,7 +64,7 @@ fn attach_rank_fetch_effect(state: &AppState, board: &RankBoardState, list_ref: 
         let _lib_ver = fx_state.library.version.get();
         let _retry = fx_board.retry_tick.get();
 
-        let next_gen = fx_board.request_gen.get().saturating_add(1);
+        let next_gen = fx_board.request_gen.get_untracked().saturating_add(1);
         fx_board.request_gen.set(next_gen);
         fx_board.loading.set(true);
         fx_board.show_skeleton.set(false);

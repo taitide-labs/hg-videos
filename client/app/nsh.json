@@ -30,6 +30,7 @@
       ]
     },
     "statusBar": true,
+    "windows": true,
     "openUrl": {
       "schemes": ["https"]
     }

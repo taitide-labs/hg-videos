@@ -19,13 +19,13 @@ pub fn tag_combo_dislike_sheet(store: LibraryStore) -> impl IntoElement {
         if has_target {
             selected_tags.set(Vec::new());
             open.set(true);
-        } else if open.get() {
+        } else if open.get_untracked() {
             open.set(false);
         }
     });
 
     effect(move || {
-        if !open.get() && target_signal.with(Option::is_some) {
+        if !open.get() && target_signal.with_untracked(Option::is_some) {
             target_signal.set(None);
         }
     });

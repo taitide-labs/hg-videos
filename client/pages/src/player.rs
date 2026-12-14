@@ -139,7 +139,7 @@ fn attach_playback_effect(state: &AppState, page: &PlayerPageState) {
         let ep_num = pg.active_ep.get();
         let _retry = pg.playback_retry.get();
 
-        let next_gen = pg.playback_gen.get().saturating_add(1);
+        let next_gen = pg.playback_gen.get_untracked().saturating_add(1);
         pg.playback_gen.set(next_gen);
         pg.playback_error.set(None);
 
@@ -173,7 +173,7 @@ fn attach_comments_effect(state: &AppState, page: &PlayerPageState) {
         let ep_num = pg.active_ep.get();
         let _retry = pg.comments_retry.get();
 
-        let next_gen = pg.comments_gen.get().saturating_add(1);
+        let next_gen = pg.comments_gen.get_untracked().saturating_add(1);
         pg.comments_gen.set(next_gen);
         pg.comments_loading.set(true);
         pg.comments_error.set(None);

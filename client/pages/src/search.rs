@@ -162,7 +162,7 @@ fn attach_suggest_effect(state: &AppState, search: &SearchState) {
             return;
         }
 
-        let next_gen = sr.suggest_gen.get().saturating_add(1);
+        let next_gen = sr.suggest_gen.get_untracked().saturating_add(1);
         sr.suggest_gen.set(next_gen);
         let gw = gateway.clone();
         let suggest_sig = sr.suggest;
@@ -192,7 +192,7 @@ fn attach_results_effect(state: &AppState, search: &SearchState) {
             return;
         }
 
-        let next_gen = sr.result_gen.get().saturating_add(1);
+        let next_gen = sr.result_gen.get_untracked().saturating_add(1);
         sr.result_gen.set(next_gen);
         sr.loading.set(true);
         sr.loading_more.set(false);
