@@ -5,5 +5,34 @@
   "build": 1,
   "appearance": "system",
   "rust": ".",
-  "root": "App"
+  "root": "App",
+  "updater": {
+    "github": "taitide-labs/hg-videos",
+    "publicKey": "kdzQ5mohBtZWfFx1KlUZ0WMJZ4+3UzqVlVKULYMQIWA="
+  },
+  "capabilities": {
+    "network": {
+      "hosts": [
+        "127.0.0.1",
+        "localhost",
+        "huangguoai.com",
+        "pic.hfdqcn.cn",
+        "new2.hfdqcn.cn",
+        "new.hfdqcn.cn",
+        "image.hfdqcn.cn",
+        "yd-lphu-hls.tjyyjk.cn",
+        "tp1.hfdqcn.cn",
+        "tp2.hfdqcn.cn",
+        "github.com",
+        "api.github.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com"
+      ]
+    },
+    "statusBar": true,
+    "windows": true,
+    "openUrl": {
+      "schemes": ["https"]
+    }
+  }
 }

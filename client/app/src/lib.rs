@@ -1,54 +1,30 @@
-//! The app's Rust UI: its root component, which `nsh run`, `nsh package`
-//! and `cargo run` mount.
+//! Application entry crate assembling the production gateway and root NSH component.
 
-use nsh_base::theme;
-use nsh_core::element::desktop::window as app_window;
+pub mod composition;
+
+use hg_client_pages::hg_videos_shell;
+use nsh_core::element::desktop;
 use nsh_core::prelude::*;
+
+use crate::composition::build_production_gateway;
 
 #[cfg(test)]
 mod tests;
 
-/// The app's UI set (`nsh.json` `"rust"`): what a TSX entry may import from
-/// `hg-videos/native` (`README.md`, "Adding a TSX entry").
+/// The app's UI set (`nsh.json` `"rust"`): what a TSX entry may import from `hg-videos/native`.
 #[native_module("hg-videos/native")]
 fn native(registry: &mut Registry) {
     registry.register::<App>();
 }
 
-/// The application's root component: the first window's content on the
-/// desktops, the app's screen off them.
+/// The application's root component: mounts the desktop window and Liquid Glass shell.
 #[component]
 pub fn App() -> impl IntoElement {
-    let count = signal(0_u32);
-    let content = move || {
-        view()
-            .flex_1()
-            .bg(move || theme().background)
-            .text_color(move || theme().foreground)
-            .child(
-                view().flex_1().p_safe_area().child(
-                    view()
-                        .flex_1()
-                        .items_center()
-                        .justify_center()
-                        .gap_4()
-                        .child(text(move || format!("Count: {}", count.get())).text_size(px(28.0)))
-                        .child(
-                            view()
-                                .px_5()
-                                .py_3()
-                                .rounded(px(10.0))
-                                .bg(move || theme().primary)
-                                .active(|s| s.opacity(0.6))
-                                .on_press(move || count.update(|value| *value += 1))
-                                .child(
-                                    text("Tap")
-                                        .text_size(px(17.0))
-                                        .text_color(move || theme().primary_foreground),
-                                ),
-                        ),
-                ),
-            )
-    };
-    app_window().id("main").content(content)
+    let gateway = build_production_gateway();
+    desktop::window()
+        .id("main")
+        .restore_bounds(true)
+        .title("HG Videos")
+        .default_size(size(px(1200.0), px(800.0)))
+        .content(move || hg_videos_shell(gateway.clone()))
 }

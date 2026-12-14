@@ -3,24 +3,19 @@ name: dev-workflow
 description: 开发任务工作流，涵盖 Worktree、Commit、PR 规范；任务开始即变更操作开始前必须使用。
 ---
 
-## 1. 创建 Worktree
+## 1. 补充必要上下文
 
-任何变更操作都需要在 Worktree 中执行，若已经在 Worktree 则忽略。
+- 使用 `project-explore-guide` Skill 熟悉项目结构。
+- 列出 `rules/` 文件名，其中 `rules/base` 必读，其他根据涉及的内容按需读。
+- 遵循 `docs/rules/development-standards.md` 开发。
+
+## 2. 确认协作方式
+
+当多 Agent 并行开发时，必须创建 worktree：
 
 ```sh
 git worktree add -b <type>/<topic> ../.worktrees/<topic> origin/main
 ```
-
-## 2. 开始任务
-
-- 使用 `project-explore-guide` Skill 熟悉项目结构。
-- 列出 `rules/` 文件名，按需查看架构约束。
-- 遵循 `docs/rules/development-standards.md` 开发。
-
-## 3. 清理
-
-1. 清理 Worktree（若 Worktree 非你创建时忽略）
-2. 清理 GitHub Event
 
 ## Commit 规范
 
@@ -41,4 +36,4 @@ git worktree add -b <type>/<topic> ../.worktrees/<topic> origin/main
 
 - PR 标题同 Commit 规范。
 - 正文参考 `pull_request_template.md`。
-- 执行 `gh pr merge --auto` 进入 marge queue，使用 `gh event listen` 监听结果。
+- 执行 `gh pr merge --auto` 进入 marge queue，使用 `gh event listen` 监听结果，使用完毕后销毁。

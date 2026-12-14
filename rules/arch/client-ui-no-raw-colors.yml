@@ -1,0 +1,14 @@
+id: client-ui-no-raw-colors
+language: rust
+severity: error
+message: "业务视图层严禁使用原始颜色字面量，请统一使用 client_shared::ui::tokens 语义令牌"
+files:
+  - "client/pages/**/*.rs"
+  - "client/features/**/*.rs"
+  - "client/entities/**/*.rs"
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**/*.rs"
+rule:
+  kind: call_expression
+  regex: "Color::(rgb|rgba|hex|hsl|hsla|oklch)"

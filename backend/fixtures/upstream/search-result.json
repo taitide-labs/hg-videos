@@ -1,0 +1,52 @@
+{
+  "status": 1,
+  "msg": "",
+  "req_time": 1,
+  "data": {
+    "engine": "vector",
+    "keyword": "神瞳",
+    "items": [
+      {
+        "id": 12,
+        "title": "神瞳觉醒 第一季",
+        "description": "当死去的父亲留下一枚神秘玻璃珠，我的双眼从此能看穿一切，更能掌控灵魂。\n仅仅一次对视，端庄温柔的母亲竟成了我的傀儡。她褪去职业装的禁欲，在我的指令下缓缓拉下蕾丝胸罩，将丰腴白皙的乳肉毫无保留地摊在眼前。更刺激的是，她竟撅起黑丝包裹的肥臀，手指轻拨，将最隐秘的蜜穴彻底敞开……\n“儿子，你需要我用嘴帮你解决吗？”\n这是一个关于支配、渴望与禁忌的秘密游戏",
+        "cover": "https://pic.hfdqcn.cn/upload_01/upload/20260924/2026092411162272798.jpg?auth_key=1797015933-0-0-e49e2447bf3e1e6dc18508f9589e0234",
+        "duration": "207",
+        "episode_count": 21,
+        "total_episodes": 21,
+        "is_finished": true,
+        "is_hot": 0,
+        "is_original": 1,
+        "last_ep_at": 0,
+        "new_at": 0,
+        "created_at": "2026-08-07 19:16:47",
+        "score": 9.5,
+        "tags": [
+          "超能力",
+          "都市",
+          "奇幻"
+        ],
+        "hot": 67491729,
+        "like_count": 389610,
+        "collect_count": 130315,
+        "comment_count": 1510,
+        "author": {
+          "id": 256977,
+          "name": "何为",
+          "avatar": "https://pic.hfdqcn.cn/upload_01/upload/20261014/2026101413380643152.jpg?auth_key=1797015933-0-0-2a7b82fd1f32f1725bf5400ae108e2d3"
+        },
+        "playback_endpoint": "/api/videos/12/playback",
+        "preview_id": 12,
+        "preview_url": "",
+        "actors": [],
+        "total_collect": 0
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "pages": 1,
+      "size": 2,
+      "total": 1
+    }
+  }
+}

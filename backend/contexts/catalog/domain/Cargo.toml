@@ -1,0 +1,22 @@
+[package]
+name = "hg-catalog-domain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+hg-contracts-catalog.workspace = true
+hg-contracts-core.workspace = true
+hg-contracts-library.workspace = true
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+url = "2.5.9"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+insta = "1.49.0"
+proptest = "1.12.0"

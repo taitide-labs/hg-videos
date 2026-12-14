@@ -1,0 +1,20 @@
+[package]
+name = "hg-library-adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+hg-backend-core.workspace = true
+hg-contracts-core.workspace = true
+hg-contracts-library.workspace = true
+hg-library-domain.workspace = true
+parking_lot = "0.13.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+
+[lints]
+workspace = true

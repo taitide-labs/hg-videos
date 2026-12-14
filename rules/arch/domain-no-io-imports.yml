@@ -1,0 +1,12 @@
+id: domain-no-io-imports
+language: rust
+severity: error
+message: "领域内核 (domain) 必须保持纯函数无 I/O，严禁引入 tokio、reqwest、std::fs、std::net 或数据库驱动"
+files:
+  - "backend/contexts/*/domain/**/*.rs"
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**/*.rs"
+rule:
+  kind: use_declaration
+  regex: "(tokio|reqwest|hyper|axum|sqlx|rusqlite|std::fs|std::net)"
