@@ -1347,7 +1347,7 @@ checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
 
 [[package]]
 name = "hg-backend-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "parking_lot 0.13.0",
  "serde",
@@ -1356,7 +1356,7 @@ dependencies = [
 
 [[package]]
 name = "hg-catalog-adapters"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
@@ -1383,7 +1383,7 @@ dependencies = [
 
 [[package]]
 name = "hg-catalog-domain"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-contracts-catalog",
  "hg-contracts-core",
@@ -1397,7 +1397,7 @@ dependencies = [
 
 [[package]]
 name = "hg-client-entities"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-client-shared",
  "hg-contracts-catalog",
@@ -1410,7 +1410,7 @@ dependencies = [
 
 [[package]]
 name = "hg-client-features"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-client-entities",
  "hg-client-shared",
@@ -1424,7 +1424,7 @@ dependencies = [
 
 [[package]]
 name = "hg-client-pages"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-client-entities",
  "hg-client-features",
@@ -1442,7 +1442,7 @@ dependencies = [
 
 [[package]]
 name = "hg-client-shared"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "nsh-base",
  "nsh-core",
@@ -1450,7 +1450,7 @@ dependencies = [
 
 [[package]]
 name = "hg-contracts-catalog"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-contracts-core",
  "serde",
@@ -1458,7 +1458,7 @@ dependencies = [
 
 [[package]]
 name = "hg-contracts-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1467,21 +1467,21 @@ dependencies = [
 
 [[package]]
 name = "hg-contracts-library"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "hg-contracts-media"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "hg-gateway-fakes"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-catalog-domain",
  "hg-contracts-catalog",
@@ -1495,7 +1495,7 @@ dependencies = [
 
 [[package]]
 name = "hg-gateway-port"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-contracts-catalog",
  "hg-contracts-core",
@@ -1505,7 +1505,7 @@ dependencies = [
 
 [[package]]
 name = "hg-gateway-transports"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-backend-core",
  "hg-catalog-adapters",
@@ -1525,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "hg-library-adapters"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-backend-core",
  "hg-contracts-core",
@@ -1539,7 +1539,7 @@ dependencies = [
 
 [[package]]
 name = "hg-library-domain"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-contracts-core",
  "hg-contracts-library",
@@ -1550,7 +1550,7 @@ dependencies = [
 
 [[package]]
 name = "hg-media-adapters"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "axum",
  "hex",
@@ -1571,7 +1571,7 @@ dependencies = [
 
 [[package]]
 name = "hg-media-domain"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "aes",
  "base64 0.23.1",
@@ -2306,7 +2306,7 @@ dependencies = [
 
 [[package]]
 name = "nsh-app-hg-videos"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hg-client-pages",
  "hg-client-shared",
