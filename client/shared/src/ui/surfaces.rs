@@ -73,6 +73,20 @@ pub fn grouped_card(content: impl IntoElement + 'static) -> impl IntoElement {
         .child(content)
 }
 
+/// Flex-expanding grouped surface for full-height sidebars and detail panels.
+pub fn grouped_panel(content: impl IntoElement + 'static) -> impl IntoElement {
+    view()
+        .flex_1()
+        .min_h_0()
+        .w_full()
+        .rounded(px(RADIUS_LG))
+        .bg(move || theme().card)
+        .border_1()
+        .border_color(move || theme().border)
+        .p_4()
+        .child(content)
+}
+
 /// Adaptive dark bottom scrim over poster imagery guaranteeing >= 7:1 text legibility.
 pub fn poster_bottom_scrim(content: impl IntoElement + 'static) -> impl IntoElement {
     view()

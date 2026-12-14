@@ -61,7 +61,7 @@ struct PlayerRuntime {
 impl PlayerRuntime {
     fn show_hud_and_schedule_hide(&self) {
         self.hud_visible.set(true);
-        let next_gen = self.hud_gen.get().saturating_add(1);
+        let next_gen = self.hud_gen.get_untracked().saturating_add(1);
         self.hud_gen.set(next_gen);
 
         let hud_visible = self.hud_visible;
@@ -70,7 +70,7 @@ impl PlayerRuntime {
         drop(set_timeout(
             Duration::from_millis(PLAYER_HUD_IDLE_MS),
             move || {
-                if hud_gen.get() == next_gen && !model.with(|m| m.paused) {
+                if hud_gen.get_untracked() == next_gen && !model.with_untracked(|m| m.paused) {
                     hud_visible.set(false);
                 }
             },
@@ -155,7 +155,6 @@ pub fn bilibili_player_view(props: PlayerViewProps) -> impl IntoElement {
     };
 
     register_desktop_shortcuts(&runtime);
-    runtime.show_hud_and_schedule_hide();
 
     let video_el = build_video_element(
         &props.playback,

@@ -10,7 +10,7 @@ use hg_client_shared::ui::controls::{
 };
 use hg_client_shared::ui::icons::IconName;
 use hg_client_shared::ui::states::error_state_view;
-use hg_client_shared::ui::surfaces::{BadgeTone, glass_badge, grouped_card};
+use hg_client_shared::ui::surfaces::{BadgeTone, glass_badge, grouped_panel};
 use hg_client_shared::ui::tokens::{RADIUS_MD, current_theme};
 use hg_contracts_catalog::{
     CommentItem, CommentRepliesQuery, CommentsQuery, DramaCard, DramaDetail,
@@ -85,29 +85,39 @@ pub fn player_page(
     let video_stage = player_stage(state.clone(), page, fallback_title);
     let side_panel = player_side_panel(state, page);
 
+    let wide_layout = is_desktop() || f32::from(window().width) >= 900.0;
+
     view()
         .flex_1()
         .w_full()
         .bg(move || current_theme().background)
         .child(header)
-        .child(if is_desktop() {
+        .child(if wide_layout {
             view()
                 .flex_1()
+                .min_h_0()
                 .w_full()
                 .flex_row()
                 .p_4()
                 .gap_4()
-                .child(view().flex_1().child(video_stage))
-                .child(view().w(px(360.0)).child(side_panel))
+                .child(view().flex_1().min_w_0().min_h_0().child(video_stage))
+                .child(
+                    view()
+                        .w(px(360.0))
+                        .flex_shrink_0()
+                        .min_h_0()
+                        .child(side_panel),
+                )
                 .into_element()
         } else {
             view()
                 .flex_1()
+                .min_h_0()
                 .w_full()
                 .p_3()
                 .gap_3()
-                .child(video_stage)
-                .child(view().flex_1().w_full().child(side_panel))
+                .child(view().w_full().max_h(px(260.0)).child(video_stage))
+                .child(view().flex_1().min_h_0().w_full().child(side_panel))
                 .into_element()
         })
 }
@@ -288,12 +298,16 @@ fn player_stage(
             Some(item) => (item.title.clone(), item.episode_count.max(1)),
             None => (fallback_title.clone(), playback.ep_num.max(1)),
         });
-        let prefs = state.library.snapshot.with(|s| s.preferences.clone());
-        let initial_pos = state
+        let prefs = state
             .library
-            .progress_for(page.drama_id)
-            .filter(|p| p.current_ep == playback.ep_num)
-            .map_or(0.0, |p| p.position_secs);
+            .snapshot
+            .with_untracked(|s| s.preferences.clone());
+        let initial_pos = state.library.snapshot.with_untracked(|s| {
+            s.progress
+                .iter()
+                .find(|p| p.drama_id == page.drama_id && p.current_ep == playback.ep_num)
+                .map_or(0.0, |p| p.position_secs)
+        });
 
         let ep_sig = page.active_ep;
         let select_state = state.clone();
@@ -351,9 +365,10 @@ fn player_stage(
 fn player_side_panel(state: AppState, page: PlayerPageState) -> impl IntoElement {
     let tab_sig = page.active_tab;
 
-    grouped_card(
+    grouped_panel(
         view()
             .flex_1()
+            .min_h_0()
             .w_full()
             .gap_3()
             .child(dynamic(move || {
@@ -380,15 +395,13 @@ fn player_side_panel(state: AppState, page: PlayerPageState) -> impl IntoElement
                 )
                 .into_element()
             }))
-            .child(
-                scroll()
-                    .flex_1()
-                    .child(dynamic(move || match page.active_tab.get() {
-                        PanelTab::Intro => intro_tab_view(&state, page).into_element(),
-                        PanelTab::Episodes => episodes_tab_view(&state, page).into_element(),
-                        PanelTab::Comments => comments_tab_view(&state, page).into_element(),
-                    })),
-            ),
+            .child(scroll().flex_1().min_h_0().child(dynamic(
+                move || match page.active_tab.get() {
+                    PanelTab::Intro => intro_tab_view(&state, page).into_element(),
+                    PanelTab::Episodes => episodes_tab_view(&state, page).into_element(),
+                    PanelTab::Comments => comments_tab_view(&state, page).into_element(),
+                },
+            ))),
     )
 }
 
