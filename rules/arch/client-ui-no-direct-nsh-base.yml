@@ -1,0 +1,14 @@
+id: client-ui-no-direct-nsh-base
+language: rust
+severity: error
+message: "业务页面与切片严禁直接使用 nsh_base 控件，必须通过 client_shared::ui 无业务基础控件层组合"
+files:
+  - "client/pages/**/*.rs"
+  - "client/features/**/*.rs"
+  - "client/entities/**/*.rs"
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**/*.rs"
+rule:
+  kind: use_declaration
+  regex: "nsh_base"

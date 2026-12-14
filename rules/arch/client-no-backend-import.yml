@@ -1,0 +1,12 @@
+id: client-no-backend-import
+language: rust
+severity: error
+message: "client 表现层严禁直接引用 backend_* crate，必须经 contracts 与 gateway_port 通信"
+files:
+  - "client/pages/**/*.rs"
+  - "client/features/**/*.rs"
+  - "client/entities/**/*.rs"
+  - "client/shared/**/*.rs"
+rule:
+  kind: use_declaration
+  regex: "backend_"
