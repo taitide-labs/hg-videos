@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public read-only upstream golden replay fixtures (expired CDN auth_key query samples)"
+paths = [
+  '''^backend/fixtures/upstream/.*''',
+  '''^backend/contexts/media/domain/tests/golden_and_props/cases\.rs$''',
+]
