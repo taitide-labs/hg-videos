@@ -1,1 +1,6 @@
-//! Apple Liquid Glass design tokens, icons, and unstyled-to-styled UI primitives.
+//! Apple Liquid Glass design system: OKLCH tokens, motion primitives, SVG icons, and base controls.
+
+pub mod ui;
+
+#[cfg(test)]
+mod tests;
