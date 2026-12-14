@@ -1517,7 +1517,9 @@ dependencies = [
  "hg-gateway-port",
  "hg-library-adapters",
  "hg-media-adapters",
+ "hg-media-domain",
  "parking_lot 0.13.0",
+ "reqwest",
  "tokio",
 ]
 
